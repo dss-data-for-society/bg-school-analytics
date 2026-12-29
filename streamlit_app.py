@@ -99,6 +99,11 @@ page = st.navigation(
             default=True,
         ),
         st.Page(
+            "app_pages/region.py",
+            title=f"Анализ по  {'общини' if district != 'ВСИЧКИ' else 'области'}",
+            icon=":material/map:",
+        ),
+        st.Page(
             "app_pages/about.py",
             title="За проекта",
             icon=":material/info:",

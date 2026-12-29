@@ -2,6 +2,7 @@
 
 import math
 import uuid
+import json
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -200,4 +201,139 @@ def plot_distribution(df_plot, value_col, weight_col=None):
     )
     fig = go.Figure(data=data, layout=layout)
 
+    return fig
+
+
+def plot_bb(df_plot, aggr_by):
+    """Create a box plot for score distributions grouped by a category.
+
+    Args:
+        df_plot: DataFrame containing categories, scores, and student counts.
+        aggr_by: Name of the column used to group the distributions.
+
+    Returns:
+        A Plotly figure containing one box plot per category.
+    """
+    aggr_by_values = df_plot[aggr_by].unique()
+    data = []
+    for value in aggr_by_values:
+        data += prepare_box_data(
+            df_plot[df_plot[aggr_by] == value],
+            str(value),
+            "score",
+            "numb",
+            orientation="v",
+        )
+
+    fig = go.Figure(data=data)
+    fig.update_layout(margin={"r": 0, "t": 0, "l": 0, "b": 0}, height=250)
+    fig.update_xaxes(type="category", tickangle=-90)
+    return fig
+
+
+def plot_region_map(df_plot, value, grade):
+    """Create a choropleth map colored by a value for each region.
+
+    Args:
+        df_plot: GeoDataFrame containing region geometries and names.
+        value: Name of the column used to color each region.
+        grade: Grade level, used to select the color scale range.
+
+    Returns:
+        A Plotly choropleth figure.
+    """
+    if grade == 12:
+        zmin = 2
+        zmax = 6
+    else:
+        zmin = 0
+        zmax = 100
+
+    fig = go.Figure(
+        data=go.Choropleth(
+            geojson=json.loads(df_plot.to_json()),
+            locations=df_plot.index,
+            z=df_plot[value],
+            locationmode="geojson-id",
+            zmin=zmin,
+            zmax=zmax,
+            colorscale=st.get_option("theme.chartSequentialColors"),
+            # showscale=False,
+            autocolorscale=False,
+            text=df_plot["name"],  # hover text
+            # marker_line_color="white",  # line markers between states
+        )
+    )
+    fig.update_geos(
+        visible=False,
+        fitbounds="geojson",
+        showcountries=False,
+        # scope="europe",
+        # showframe=True,
+    )
+    fig.update_layout(
+        margin={"r": 0, "t": 0, "l": 0, "b": 0, "pad": 4, "autoexpand": True},
+        height=180,
+        geo={"projection": {"type": "natural earth"}},
+    )
+    return fig
+
+
+def plot_var_distr(data):
+    """Create a stacked bar chart of variance components as percentages.
+
+    Args:
+        data: Series containing total variance and its component values.
+
+    Returns:
+        A Plotly figure showing each component's share of total variance.
+    """
+    fig = go.Figure(
+        data=[
+            go.Bar(
+                name="Дисперсия между училищата в едно населено място",
+                y=[0],
+                x=[data["var_stl"] / data["var_total"]],
+                orientation="h",
+                width=0.25,
+            ),
+            go.Bar(
+                name="Дисперсия между населените места в една община",
+                y=[0],
+                x=[data["var_mncpl"] / data["var_total"]],
+                orientation="h",
+                width=0.25,
+            ),
+            go.Bar(
+                name="Дисперсия между общините в една област",
+                y=[0],
+                x=[data["var_dstr"] / data["var_total"]],
+                orientation="h",
+                width=0.25,
+            ),
+            go.Bar(
+                name="Дисперсия между областите в страната",
+                y=[0],
+                x=[data["var_nat"] / data["var_total"]],
+                orientation="h",
+                width=0.25,
+            ),
+        ]
+    )
+    # Change the bar mode
+    fig.update_layout(
+        barmode="stack",
+        barnorm="percent",
+        legend={
+            "yanchor": "top",
+            "y": 0.3,
+            "xanchor": "center",
+            "x": 0.5,
+        },
+        margin={"r": 0, "t": 0, "l": 0, "b": 0},
+        yaxis={"visible": False, "showticklabels": False},
+        xaxis={"visible": False, "showticklabels": False, "ticksuffix": "%"},
+        height=150,
+    )
+    fig.update_traces(texttemplate="%{x:.0%}", textposition="inside", hoverinfo="skip")
     return fig
