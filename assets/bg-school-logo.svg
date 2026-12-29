@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Bulgarian School Analytics</title>
+<g stroke="#287A4B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M64 103 C49 91 30 88 12 92 V35 C31 31 49 36 64 48 C79 36 97 31 116 35 V92 C98 88 79 91 64 103Z" fill="#FFFFFF"/>
+<path d="M64 48 V103"/>
+<path d="M23 103 C39 101 52 106 64 113 C76 106 89 101 105 103"/>
+</g>
+<g fill="#B83E4E"><rect x="26" y="64" width="10" height="17" rx="2"/><rect x="41" y="53" width="10" height="28" rx="2"/><rect x="77" y="56" width="10" height="25" rx="2"/><rect x="92" y="43" width="10" height="38" rx="2"/></g>
+<path d="M29 22 L44 14 L60 25 L82 10 L99 17" fill="none" stroke="#B83E4E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="82" cy="10" r="3" fill="#B83E4E"/>
+</svg>

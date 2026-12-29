@@ -1,0 +1,78 @@
+# Bulgarian School Analytics
+# Bulgarian flag inspired theme:
+# White main background, red accents and green sidebar.
+
+[theme]
+
+base = "light"
+
+# Typography
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap"
+
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+
+headingFontSizes = ["34px", "24px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+
+# Main content
+primaryColor = "#B83E4E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FAF0F1"
+textColor = "#292326"
+
+# Links and borders
+linkColor = "#A52D40"
+borderColor = "#ECDADD"
+dataframeBorderColor = "#ECDADD"
+dataframeHeaderBackgroundColor = "#F5E5E8"
+
+showWidgetBorder = true
+baseRadius = "0.5rem"
+buttonRadius = "0.4rem"
+
+# Charts
+chartCategoricalColors = [
+    "#FCECEF",
+    "#F4CCD2",
+    "#EAA5AF",
+    "#DC7D8B",
+    "#C95768",
+    "#B83E4E",
+    "#982D3E",
+    "#751E2D",
+    "#50121E",
+    "#320A12"
+]
+
+chartSequentialColors = [
+    "#FCECEF",
+    "#F4CCD2",
+    "#EAA5AF",
+    "#DC7D8B",
+    "#C95768",
+    "#B83E4E",
+    "#982D3E",
+    "#751E2D",
+    "#50121E",
+    "#320A12"
+]
+
+# Sidebar
+[theme.sidebar]
+
+primaryColor = "#287A4B"
+backgroundColor = "#E8F2EB"
+secondaryBackgroundColor = "#F5FAF6"
+textColor = "#174B30"
+
+linkColor = "#246B42"
+borderColor = "#C2D9C9"
+
+dataframeBorderColor = "#C2D9C9"
+dataframeHeaderBackgroundColor = "#D6E8DB"
+
+showWidgetBorder = true
