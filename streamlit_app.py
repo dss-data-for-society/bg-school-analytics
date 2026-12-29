@@ -93,6 +93,12 @@ with st.sidebar:
 page = st.navigation(
     [
         st.Page(
+            "app_pages/overview.py",
+            title="Общ преглед",
+            icon=":material/dashboard:",
+            default=True,
+        ),
+        st.Page(
             "app_pages/about.py",
             title="За проекта",
             icon=":material/info:",
