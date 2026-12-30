@@ -96,7 +96,7 @@ page = st.navigation(
         ),
         st.Page(
             "app_pages/ranking.py",
-            title="Класации",
+            title="Класации и динамика",
             icon=":material/leaderboard:",
         ),
         st.Page(
