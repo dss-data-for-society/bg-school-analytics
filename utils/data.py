@@ -19,6 +19,46 @@ def get_nvo_data():
 
 
 @st.cache_data
+def get_filtered_nvo_data(year, grade, subject):
+    """Get NVO results for the selected year, grade, and subject.
+
+    Args:
+        year: School year to filter by.
+        grade: Grade level to filter by.
+        subject: Subject name to filter by.
+
+    Returns:
+        A DataFrame containing the matching NVO results.
+    """
+    df_nvo_data = get_nvo_data()
+    return df_nvo_data[
+        (df_nvo_data["year"] == year)
+        & (df_nvo_data["grade"] == grade)
+        & (df_nvo_data["subject"] == subject)
+    ]
+
+
+@st.cache_data
+def get_filtered_prev_nvo_data(year, grade, subject):
+    """Get NVO results for the previous year and selected grade and subject.
+
+    Args:
+        year: Current school year; the function filters for ``year - 1``.
+        grade: Grade level to filter by.
+        subject: Subject name to filter by.
+
+    Returns:
+        A DataFrame containing the matching previous-year NVO results.
+    """
+    df_nvo_data = get_nvo_data()
+    return df_nvo_data[
+        (df_nvo_data["year"] == year - 1)
+        & (df_nvo_data["grade"] == grade)
+        & (df_nvo_data["subject"] == subject)
+    ]
+
+
+@st.cache_data
 def get_geo_shapes(district):
     """Load geographic boundaries for the selected district or all districts.
 

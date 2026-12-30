@@ -4,7 +4,7 @@ import streamlit as st
 import pandas as pd
 
 from utils.charts import plot_bb, aggr_func, plot_region_map, plot_var_distr
-from utils.data import get_nvo_data, get_geo_shapes
+from utils.data import get_filtered_nvo_data, get_geo_shapes, get_filtered_prev_nvo_data
 
 state = st.session_state
 
@@ -84,19 +84,8 @@ def calc_variance_stats(group_df):
     )
 
 
-df_nvo_data = get_nvo_data()
-
-df_filtered = df_nvo_data[
-    (df_nvo_data["year"] == state.year)
-    & (df_nvo_data["grade"] == state.grade)
-    & (df_nvo_data["subject"] == state.subject)
-]
-
-df_filtered_prev = df_nvo_data[
-    (df_nvo_data["year"] == state.year - 1)
-    & (df_nvo_data["grade"] == state.grade)
-    & (df_nvo_data["subject"] == state.subject)
-]
+df_filtered = get_filtered_nvo_data(state.year, state.grade, state.subject)
+df_filtered_prev = get_filtered_prev_nvo_data(state.year, state.grade, state.subject)
 
 df_shape_district = get_geo_shapes(state.district)
 

@@ -3,11 +3,9 @@
 import math
 import pandas as pd
 import streamlit as st
-from utils.data import get_nvo_data
+from utils.data import get_filtered_nvo_data, get_filtered_prev_nvo_data
 
 from utils.charts import plot_distribution, quantile
-
-df_nvo_data = get_nvo_data()
 
 state = st.session_state
 
@@ -46,17 +44,8 @@ def calc_overview_stats(group_df):
     )
 
 
-df_filtered = df_nvo_data[
-    (df_nvo_data["year"] == state.year)
-    & (df_nvo_data["grade"] == state.grade)
-    & (df_nvo_data["subject"] == state.subject)
-]
-
-df_filtered_prev = df_nvo_data[
-    (df_nvo_data["year"] == (state.year - 1))
-    & (df_nvo_data["grade"] == state.grade)
-    & (df_nvo_data["subject"] == state.subject)
-]
+df_filtered = get_filtered_nvo_data(state.year, state.grade, state.subject)
+df_filtered_prev = get_filtered_prev_nvo_data(state.year, state.grade, state.subject)
 
 if state.district != "ВСИЧКИ":
     df_filtered = df_filtered[df_filtered["district"] == state.district]
