@@ -3,7 +3,7 @@
 import streamlit as st
 import pandas as pd
 
-from utils.charts import plot_bb, aggr_func, plot_region_map, plot_var_distr
+from utils.charts import plot_bb, aggr_func, plot_region_map, plot_var_distr, plot_bars
 from utils.data import get_filtered_nvo_data, get_geo_shapes, get_filtered_prev_nvo_data
 
 state = st.session_state
@@ -184,10 +184,47 @@ with chart_columns[1].container(border=True):
     )
 
 
-with st.card(f"Разпределение по {DISTRICT_LABEL}"):
+with st.card(f"Разпределение на резултата по {DISTRICT_LABEL}"):
     st.plotly_chart(
         plot_bb(
-            df_filtered, "minicipality" if state.district != "ВСИЧКИ" else "district"
+            df_filtered,
+            "minicipality" if state.district != "ВСИЧКИ" else "district",
+            "score",
+            "numb",
+        ),
+        width="stretch",
+        config={"displayModeBar": False},
+    )
+
+with st.card(f"Брой училища по {DISTRICT_LABEL}"):
+    df_group = (
+        df_filtered[[GROUP_BY_COL, "school_id"]]
+        .groupby([GROUP_BY_COL])
+        .count()
+        .reset_index()
+    )
+    st.plotly_chart(
+        plot_bars(df_group, "school_id", GROUP_BY_COL),
+        width="stretch",
+        config={"displayModeBar": False},
+    )
+
+with st.card(f"Брой ученици по {DISTRICT_LABEL}"):
+    df_group = (
+        df_filtered[[GROUP_BY_COL, "numb"]].groupby([GROUP_BY_COL]).sum().reset_index()
+    )
+    st.plotly_chart(
+        plot_bars(df_group, "numb", GROUP_BY_COL),
+        width="stretch",
+        config={"displayModeBar": False},
+    )
+
+with st.card(f"Разпределение на броя ученици по {DISTRICT_LABEL}"):
+    st.plotly_chart(
+        plot_bb(
+            df_filtered,
+            "minicipality" if state.district != "ВСИЧКИ" else "district",
+            "numb",
         ),
         width="stretch",
         config={"displayModeBar": False},

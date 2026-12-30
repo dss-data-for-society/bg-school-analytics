@@ -204,12 +204,14 @@ def plot_distribution(df_plot, value_col, weight_col=None):
     return fig
 
 
-def plot_bb(df_plot, aggr_by):
+def plot_bb(df_plot, aggr_by, value_col, weight_col=None):
     """Create a box plot for score distributions grouped by a category.
 
     Args:
         df_plot: DataFrame containing categories, scores, and student counts.
         aggr_by: Name of the column used to group the distributions.
+        value_col: Name of the column containing the values to plot.
+        weight_col: Optional name of the column containing row weights.
 
     Returns:
         A Plotly figure containing one box plot per category.
@@ -220,11 +222,38 @@ def plot_bb(df_plot, aggr_by):
         data += prepare_box_data(
             df_plot[df_plot[aggr_by] == value],
             str(value),
-            "score",
-            "numb",
+            value_col,
+            weight_col,
             orientation="v",
         )
 
+    fig = go.Figure(data=data)
+    fig.update_layout(margin={"r": 0, "t": 0, "l": 0, "b": 0}, height=250)
+    fig.update_xaxes(type="category", tickangle=-90)
+    return fig
+
+
+def plot_bars(df_plot, value_column, cat_column):
+    """Create a vertical bar chart from value and category columns.
+
+    Args:
+        df_plot: DataFrame containing the values and categories to plot.
+        value_column: Name of the column containing bar heights.
+        cat_column: Name of the column containing category labels.
+
+    Returns:
+        A Plotly figure containing one vertical bar per category.
+    """
+    data = [
+        go.Bar(
+            name="",
+            y=df_plot[value_column],
+            x=df_plot[cat_column],
+            orientation="v",
+            marker_color=st.get_option("theme.primaryColor"),
+            hovertemplate="%{x}: %{y:d}",
+        ),
+    ]
     fig = go.Figure(data=data)
     fig.update_layout(margin={"r": 0, "t": 0, "l": 0, "b": 0}, height=250)
     fig.update_xaxes(type="category", tickangle=-90)
