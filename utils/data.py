@@ -14,7 +14,9 @@ def get_nvo_data():
     Returns:
         A DataFrame containing the NVO results.
     """
-    data_path = Path(__file__).resolve().parent.parent / "data" / "nvo_data.csv.gz"
+    data_path = (
+        Path(__file__).resolve().parent.parent / "data" / "assessment_data.csv.gz"
+    )
     return pd.read_csv(data_path)
 
 
