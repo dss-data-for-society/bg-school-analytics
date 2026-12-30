@@ -104,6 +104,11 @@ page = st.navigation(
             icon=":material/map:",
         ),
         st.Page(
+            "app_pages/ranking.py",
+            title="Класации",
+            icon=":material/leaderboard:",
+        ),
+        st.Page(
             "app_pages/about.py",
             title="За проекта",
             icon=":material/info:",

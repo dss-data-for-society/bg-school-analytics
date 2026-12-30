@@ -101,3 +101,37 @@ def get_geo_shapes(district):
             columns={"NL_NAME_1": "name"}, inplace=False
         )
     return df_shape_district
+
+
+@st.cache_data
+def get_filtered_rank_nvo_data(year, grade, subject, district, exclude=0):
+    """
+    Return ranked NVO school data and compare ranks with the previous year.
+
+    Args:
+        year: School year to filter.
+        grade: Grade level to filter.
+        subject: Subject to filter.
+        district: District to filter.
+        exclude: Value used to exclude schools in the ranking.
+
+    Returns:
+        A filtered DataFrame containing current ranks, previous ranks,
+        previous scores, rank differences, and ranking based on rank change.
+    """
+    df_filtered = get_filtered_nvo_data(year, grade, subject, district, exclude)
+    df_filtered_prev = get_filtered_prev_nvo_data(
+        year, grade, subject, district, exclude
+    ).rename(columns={"score": "score_prev"})
+    df_filtered["rank"] = df_filtered["score"].rank(ascending=False, method="min")
+    df_filtered_prev["rank_prev"] = df_filtered_prev["score_prev"].rank(
+        ascending=False, method="min"
+    )
+    df_ranked = df_filtered.merge(
+        df_filtered_prev[["school_id", "rank_prev", "score_prev"]],
+        how="left",
+        on="school_id",
+    )
+    df_ranked["rank_diff"] = df_ranked["rank_prev"] - df_ranked["rank"]
+    df_ranked["rank_rank"] = df_ranked["rank_diff"].rank(ascending=False)
+    return df_ranked
