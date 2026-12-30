@@ -133,11 +133,11 @@ with st.card("Устойчивост на представянето", border=Fa
             color_continuous_scale=st.get_option("theme.chartSequentialColors"),
             zmin=0,
             zmax=100,
-            labels=dict(
-                x=f"Квинтил през {state.year -1} г.",
-                y=f"Квинтил през {state.year} г.",
-                color="Дял (%)",
-            ),
+            labels={
+                "x": f"Квинтил през {state.year -1} г.",
+                "y": f"Квинтил през {state.year} г.",
+                "color": "Дял (%)",
+            },
         )
         fig.update_layout(
             margin={"r": 0, "t": 0, "l": 0, "b": 0, "pad": 4, "autoexpand": True},
