@@ -42,15 +42,6 @@ st.logo(
     size=50,
 )
 
-# st.title("Анализ на НВО резултати")
-# st.caption("Анализирайте резултатите от НВО по клас, година и предмет")
-
-
-with st.container(horizontal=True, vertical_alignment="center"):
-    with st.container(gap=None):
-        # st.title(page.title, icon=page.icon, anchor=False)
-        summary = st.empty()
-
 df_nvo_data = get_nvo_data()
 
 with st.sidebar:
@@ -116,5 +107,16 @@ page = st.navigation(
     ],
     position="top",
 )
+
+st.html("""
+    <style>
+    .st-key-page-title {
+        margin-top: -2rem;
+    }
+    </style>
+    """)
+
+with st.container(key="page-title", gap=None):
+    st.title(page.title, icon=page.icon, anchor=False)
 
 page.run()
