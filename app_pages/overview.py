@@ -44,12 +44,12 @@ def calc_overview_stats(group_df):
     )
 
 
-df_filtered = get_filtered_nvo_data(state.year, state.grade, state.subject)
-df_filtered_prev = get_filtered_prev_nvo_data(state.year, state.grade, state.subject)
-
-if state.district != "ВСИЧКИ":
-    df_filtered = df_filtered[df_filtered["district"] == state.district]
-    df_filtered_prev = df_filtered_prev[df_filtered_prev["district"] == state.district]
+df_filtered = get_filtered_nvo_data(
+    state.year, state.grade, state.subject, state.district
+)
+df_filtered_prev = get_filtered_prev_nvo_data(
+    state.year, state.grade, state.subject, state.district
+)
 
 stats = calc_overview_stats(df_filtered)
 stats_prev = calc_overview_stats(df_filtered_prev)

@@ -84,14 +84,17 @@ def calc_variance_stats(group_df):
     )
 
 
-df_filtered = get_filtered_nvo_data(state.year, state.grade, state.subject)
-df_filtered_prev = get_filtered_prev_nvo_data(state.year, state.grade, state.subject)
+df_filtered = get_filtered_nvo_data(
+    state.year, state.grade, state.subject, state.district
+)
+df_filtered_prev = get_filtered_prev_nvo_data(
+    state.year, state.grade, state.subject, state.district
+)
 
 df_shape_district = get_geo_shapes(state.district)
 
 
 if state.district != "ВСИЧКИ":
-    df_filtered = df_filtered[df_filtered["district"] == state.district]
     DISTRICT_LABEL = "общини"
     GROUP_BY_COL = "minicipality"
 else:

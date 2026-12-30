@@ -19,43 +19,57 @@ def get_nvo_data():
 
 
 @st.cache_data
-def get_filtered_nvo_data(year, grade, subject):
-    """Get NVO results for the selected year, grade, and subject.
+def get_filtered_nvo_data(year, grade, subject, district, exclude=0):
+    """Get NVO results for the selected year, grade, subject and district.
 
     Args:
         year: School year to filter by.
         grade: Grade level to filter by.
         subject: Subject name to filter by.
+        district: District name to filter by
+        exclude: Schools with number of students less than exclude will be filtered.
 
     Returns:
         A DataFrame containing the matching NVO results.
     """
     df_nvo_data = get_nvo_data()
-    return df_nvo_data[
+    df_filtered = df_nvo_data[
         (df_nvo_data["year"] == year)
         & (df_nvo_data["grade"] == grade)
         & (df_nvo_data["subject"] == subject)
+        & (df_nvo_data["numb"] >= exclude)
     ]
+
+    if district != "ВСИЧКИ":
+        df_filtered = df_filtered[df_filtered["district"] == district]
+    return df_filtered
 
 
 @st.cache_data
-def get_filtered_prev_nvo_data(year, grade, subject):
-    """Get NVO results for the previous year and selected grade and subject.
+def get_filtered_prev_nvo_data(year, grade, subject, district, exclude=0):
+    """Get NVO results for the previous year and selected grade, subject and district.
 
     Args:
         year: Current school year; the function filters for ``year - 1``.
         grade: Grade level to filter by.
         subject: Subject name to filter by.
+        district: District name to filter by
+        exclude: Schools with number of students less than exclude will be filtered.
 
     Returns:
         A DataFrame containing the matching previous-year NVO results.
     """
     df_nvo_data = get_nvo_data()
-    return df_nvo_data[
+    df_filtered_prev = df_nvo_data[
         (df_nvo_data["year"] == year - 1)
         & (df_nvo_data["grade"] == grade)
         & (df_nvo_data["subject"] == subject)
+        & (df_nvo_data["numb"] >= exclude)
     ]
+
+    if district != "ВСИЧКИ":
+        df_filtered_prev = df_filtered_prev[df_filtered_prev["district"] == district]
+    return df_filtered_prev
 
 
 @st.cache_data
